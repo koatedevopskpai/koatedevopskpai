@@ -17,6 +17,8 @@ My engineering philosophy:
 > **Deterministic-first, AI-on-top.** The platform and core logic must be correct,
 > reproducible, observable and cost-controlled — AI enriches it, it never undermines it.
 
+Security: each AI/agent repository includes a SECURITY.md mapping implemented controls to the OWASP Top 10 for LLM Applications (2025), with explicit residual risks.
+
 ---
 
 ## Featured — Observable Support Agent (LangGraph · FastAPI · HITL · observability)
