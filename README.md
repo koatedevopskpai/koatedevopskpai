@@ -1,4 +1,4 @@
-# Koate Kpai — AI Platform & Applied AI Engineer
+﻿# Koate Kpai — AI Platform & Applied AI Engineer
 
 I build **AI that runs on production infrastructure**. My background is production cloud
 platforms — Terraform infrastructure-as-code, Kubernetes (GKE / EKS / AKS + Helm),
@@ -35,7 +35,7 @@ auto-sent.**
 - **Observability** — six Prometheus product metrics exposed at `/metrics`, with a
   provisioned 11-panel Grafana dashboard and an offline demo API driving a 28-ticket
   mock-client harness.
-- **Tested, gated and CI-backed** — 56 offline tests with an 80% coverage floor
+- **Tested, gated and CI-backed** — 58 offline tests with an 80% coverage floor
   (96.74% measured); CI runs ruff, pytest, a real pgvector integration test and a
   Docker build. A 30-case offline regression gate runs on every push; the live RAGAS
   faithfulness check is a manual workflow, and its measured baseline (0.756 vs a 0.90
