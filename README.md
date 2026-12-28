@@ -1,4 +1,4 @@
-﻿# Koate Kpai — AI Platform & Applied AI Engineer
+# Koate Kpai — AI Platform & Applied AI Engineer
 
 I build **AI that runs on production infrastructure**. My background is production cloud
 platforms — Terraform infrastructure-as-code, Kubernetes (GKE / EKS / AKS + Helm),
