@@ -1,14 +1,16 @@
-# Koate Kpai — AI Platform Engineer & Data Architect Consultant
+# Koate Kpai — AI Platform & Applied AI Engineer
 
 I build **AI that runs on production infrastructure**. My background is production cloud
 platforms — Terraform infrastructure-as-code, Kubernetes (GKE / EKS / AKS + Helm),
 CI/CD (Cloud Build / GitHub Actions), and cost-aware FinOps with hard budget
-enforcement — and I now apply that discipline to the AI layer: **RAG, retrieval
-evaluation, agents, and ML pipelines** on Azure AI, AWS, and GCP.
+enforcement — and I now apply that discipline to the AI layer: **MCP integrations,
+agentic workflows, RAG, retrieval evaluation and observable, human-gated automation** on
+AWS, Azure, and GCP.
 
-I'm currently deep in the **Microsoft AI-103 path** (Azure AI Apps and Agents Developer),
-shipping a hands-on retrieval project on **Azure AI Foundry** — the evaluation harness,
-the metrics, and the lessons documented in a public engineering series.
+Current focus: **agentic AI platform engineering** — Model Context Protocol (MCP) tool
+integrations, Amazon Bedrock AgentCore, LangGraph state machines with human-in-the-loop
+approval, and evaluation-gated delivery. I'm also working through the **Microsoft AI-103**
+(Azure AI Apps and Agents Developer) and **Claude Certified Developer (CCDV-F)** paths.
 
 My engineering philosophy:
 
@@ -17,14 +19,45 @@ My engineering philosophy:
 
 ---
 
+## Featured — Observable Support Agent (LangGraph · FastAPI · HITL · observability)
+
+**Repo: github.com/koatedevopskpai/observable-support-agent**
+
+A reference build of a client-style AI support agent, demonstrated on a synthetic client:
+a LangGraph state machine (triage → retrieve → draft → QA → route) grounded in the
+client's knowledge base, behind a FastAPI two-step human-approval API. **Nothing is
+auto-sent.**
+
+- **Governed agent flow** — prompt-injection blocking and PII redaction run before any
+  LLM call; confidence below 0.70 escalates; every `/resolve` ends in
+  `PENDING_APPROVAL` or `ESCALATE`, and a separate `/approve` records `SENT` or
+  `BLOCKED`.
+- **Observability** — six Prometheus product metrics exposed at `/metrics`, with a
+  provisioned 11-panel Grafana dashboard and an offline demo API driving a 28-ticket
+  mock-client harness.
+- **Tested, gated and CI-backed** — 56 offline tests with an 80% coverage floor
+  (96.74% measured); CI runs ruff, pytest, a real pgvector integration test and a
+  Docker build. A 30-case offline regression gate runs on every push; the live RAGAS
+  faithfulness check is a manual workflow, and its measured baseline (0.756 vs a 0.90
+  target) is documented.
+- **Delivery pack** — PRD, business case, success criteria, case study, node-by-node
+  LangGraph trace and evidence index; one-command offline demo
+  (`python mock_client/run_demo.py`).
+
+**What it does not establish:** production operation or live model quality — the demo
+LLM is scripted and cost is simulated; the live RAGAS gate is currently below target.
+
+---
+
 ## Featured — AI Platform Proof (AWS · releases, gating, token economics)
 
 **Repo: github.com/koatedevopskpai/ai-platform-proof**
 
-My strongest piece, and the one closest to how I want to be judged: a full AI platform —
-TypeScript gateway, Python RAG API, .NET 8 ingestion service, PostgreSQL/pgvector — where the
-claim is not that it is production software, but that **every statement resolves to a dated
-receipt or is explicitly marked unproven**.
+My platform-engineering flagship, and the project closest to how I want AI systems
+judged: a full AI platform — TypeScript gateway, Python RAG API, .NET 8 ingestion
+service, PostgreSQL/pgvector — where the claim is not that it is production software,
+but that **every statement resolves to a dated receipt or is explicitly marked
+unproven**.
 
 - **Release engineering** — EC2 + Docker Compose with immutable image IDs and a checksummed
   image archive; the release receipt records source revision, configuration hash, expected and
@@ -112,14 +145,12 @@ level above.
 
 ## Repo highlights
 
-- **RAG / retrieval:** `enterprise-rag-pipeline`, `azure-ai-rag-pipeline`, `financial-research-rag`
-- **Agents:** `agentic-ai-platform`, `gem-agentic-ai`, `gem-enterprise-rag-agent-with-ui`,
-  `agentic-platform-aws`, `bedrock-agentic-demo`, `rag-pipeline-backend`
-- **Vector search & evals:** `gem-langchain-rag`, `gem-vector-search`, `llm-evals-demo`
-- **Data / MLOps:** `insightflow`, `gcp-data-pipeline`, `data-pipeline-engine`, `pipeline-dashboard`
-- **Platform / DevOps:** `pulsenotify-platform`, `gcp-microservices-cloud-portfolioP1`, `gcp-data-engineer-course`
-- **Security labs:** `azure-security-lab`, `aws-security-lab`, `gcp-security-lab`
-- **Quant:** `quant-research-ig`
+- **Flagship AI:** `observable-support-agent`, `ai-platform-proof`, `agentic-rag-hybrid`, `llm-evals-demo`
+- **Agents / orchestration:** `langgraph-incident-sentinel`, `multi-agent-optimizer`
+- **RAG / retrieval:** `enterprise-rag-pipeline`, `financial-research-rag`, `azure-ai-rag-pipeline`
+- **Platform / SRE / DevOps:** `gcp-proof-platform`, `aws-sre-proof`, `pulsenotify-platform`
+- **Data / MLOps:** `market-data-platform`, `insightflow`
+- **Quant / market data:** `quant-research-ig`, `kdb-portfolio`
 
 ---
 
@@ -133,16 +164,17 @@ landing-zone and platform-engineering deep dives.
 
 ## Core Skills
 
-- **AI / ML:** Azure AI Foundry (AI-103) • RAG & hybrid retrieval • reranking •
-  evaluation (H@k, MRR, nDCG) • agents (LangGraph, Azure AI Agents, Bedrock) •
-  embeddings & vector search • guardrails
+- **AI / agentic:** MCP • Amazon Bedrock (AgentCore) • LangGraph • Azure AI Foundry / OpenAI •
+  RAG & hybrid retrieval • GraphRAG (Neo4j) • reranking • evaluation (RAGAS, H@k, MRR, nDCG,
+  LLM-as-judge) • guardrails • human-in-the-loop approval
+- **Observability & platform:** Prometheus • Grafana • Terraform IaC • Kubernetes + Helm •
+  Docker • CI/CD (GitHub Actions, Cloud Build) • FinOps (cost-allocation tagging, hard
+  budgets, auto-stop guardrails)
+- **GCP:** GKE • Cloud Run • BigQuery • Cloud Build • Compute Engine • Artifact Registry
+- **AWS:** EKS • ECR • RDS (pgvector) • Bedrock • VPC • Budgets • IAM
+- **Azure:** AI Foundry • AI Search • OpenAI • Functions • Sentinel
 - **kdb+/q & market data:** tick architecture (tickerplant / RDB / HDB) • kdb+ IPC •
   partitioned time-series • qSQL • C++/Java/C# clients and services
-- **GCP:** GKE • Cloud Run • BigQuery • Cloud Build • Compute Engine • Artifact Registry
-- **AWS:** EKS • ECR • RDS (pgvector) • VPC • Budgets • IAM
-- **Azure:** AI Foundry • AI Search • OpenAI • Functions • Sentinel
-- **Cross-platform:** Terraform IaC • Kubernetes + Helm • CI/CD (GitHub Actions, Cloud Build)
-- **FinOps:** cost-allocation tagging, hard budgets, auto-stop guardrails, cost forecasting
 - **Languages:** Python • TypeScript • .NET 8 (C#) • C++ • Java • q (kdb+) • SQL
 
 ---
